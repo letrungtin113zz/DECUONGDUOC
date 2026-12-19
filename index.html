@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindmap Giáo dục chính trị — Cao đẳng Dược</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --orange: #d97706;
+      --orange-bg: #fffbeb;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== HOME VIEW ==================== */
+    .home-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .home-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb, #0284c7);
+      background-size: 200% 200%;
+      animation: heroGradient 8s ease infinite;
+      color: #fff;
+      padding: 28px 26px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.24);
+      margin-bottom: 22px;
+    }
+
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes heroGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .detail-container {
+      animation: fadeIn 0.25s ease;
+    }
+
+    .chapter-section {
+      margin-bottom: 24px;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .chapter-heading {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e40af;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 6px 12px;
+      border-left: 4px solid var(--blue);
+      background: linear-gradient(90deg, rgba(37,99,235,0.09), transparent);
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .home-hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      margin-bottom: 6px;
+    }
+
+    .home-hero p {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .site-footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .site-footer strong {
+      color: var(--text);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .cat-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 40px 16px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, box-shadow 0.22s;
+      overflow: hidden;
+    }
+
+    .q-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--blue);
+      transform: scaleY(0);
+      transition: transform 0.22s ease;
+    }
+
+    .q-card::after {
+      content: "→";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .q-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
+    }
+
+    .q-card:hover::before { transform: scaleY(1); }
+    .q-card:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    .q-num {
+      flex-shrink: 0;
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .q-card:hover .q-num {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .q-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    /* ==================== MINDMAP VIEW ==================== */
+    .detail-container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 18px 86px;
+    }
+
+    .mindmap-wrapper {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      padding: 26px 22px;
+      overflow-x: auto;
+    }
+
+    .mindmap-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      min-width: 1120px;
+      padding: 8px 4px;
+    }
+
+    .svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Left Root Node (Single Title: Câu X: ...) */
+    .root-col {
+      flex: 0 0 280px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .root-node {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      border: 3px solid #bfdbfe;
+    }
+
+    .root-node h2 {
+      font-size: 16px;
+      line-height: 1.48;
+      font-weight: 700;
+    }
+
+    /* Right Branches Column (1 -> 4) */
+    .branches-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .branch-row {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .main-node {
+      flex: 0 0 215px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s;
+    }
+
+    .main-node:hover { transform: translateX(2px); }
+
+    .main-node .pts-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .children-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .branch-row.collapsed .children-col {
+      display: none;
+    }
+
+    .sub-group {
+      border: 1.5px solid;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .sub-header {
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-list {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .leaf {
+      background: #f8fafc;
+      border-left: 3px solid;
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+
+    .leaf.lead-in {
+      background: #fffbeb;
+      font-style: italic;
+    }
+
+    .leaf .pts {
+      float: right;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    .tag-nq {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    /* Themes */
+    .t-purple { border-color: var(--purple); background: var(--purple-bg); color: var(--purple); }
+    .l-purple { border-left-color: var(--purple); }
+
+    .t-blue { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); }
+    .g-blue { border-color: #93c5fd; }
+    .g-blue .sub-header { background: var(--blue-bg); color: var(--blue); }
+    .g-blue .leaf { border-left-color: var(--blue); }
+
+    .g-green { border-color: #6ee7b7; }
+    .g-green .sub-header { background: var(--green-bg); color: var(--green); }
+    .g-green .leaf { border-left-color: var(--green); }
+
+    .t-orange { border-color: var(--orange); background: var(--orange-bg); color: var(--orange); }
+    .g-orange { border-color: #fcd34d; }
+    .g-orange .sub-header { background: var(--orange-bg); color: var(--orange); }
+    .g-orange .leaf { border-left-color: var(--orange); }
+
+    .t-teal { border-color: var(--teal); background: var(--teal-bg); color: var(--teal); }
+    .l-teal { border-left-color: var(--teal); }
+
+    /* Review Mode: Keep all 4 branches, show ONLY keywords */
+    .review-mode .branch-row .children-col { display: flex !important; }
+    .review-mode .leaf { cursor: pointer; }
+    .review-mode .leaf.lead-in { display: none; }
+    .review-mode .leaf .detail-text { display: none; }
+    .review-mode .leaf.peek .detail-text {
+      display: inline;
+      color: var(--muted);
+    }
+
+    /* Sticky Floating Toolbar (Fixed at bottom, no PDF button, zero layout shift) */
+    .floating-toolbar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn.active { background: #2563eb; border-color: #60a5fa; }
+    .btn-review.active { background: #f59e0b; border-color: #fbbf24; }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 2px;
+    }
+
+    /* Mobile Responsive (<= 900px) */
+    @media (max-width: 900px) {
+      .home-container { padding: 14px 12px 36px; }
+      .home-hero { padding: 20px 18px; border-radius: 14px; }
+      .home-hero h1 { font-size: 18px; }
+      .q-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .detail-container { padding: 10px 10px 84px; }
+      .mindmap-wrapper { padding: 14px 12px; border-radius: 12px; overflow-x: visible; }
+      .mindmap-stage {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        min-width: 0;
+        padding: 0;
+      }
+      .svg-lines { display: none; }
+
+      .root-col { flex: none; width: 100%; }
+      .root-node { padding: 16px 14px; border-radius: 14px; }
+      .root-node h2 { font-size: 15px; }
+
+      .branches-col {
+        gap: 14px;
+        padding-left: 12px;
+        border-left: 3px solid #cbd5e1;
+      }
+
+      .branch-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        position: relative;
+      }
+
+      .branch-row::before {
+        content: "";
+        position: absolute;
+        left: -15px;
+        top: 22px;
+        width: 15px;
+        height: 3px;
+        background: #cbd5e1;
+      }
+
+      .main-node {
+        flex: none;
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+      .main-node:hover { transform: none; }
+
+      .children-col {
+        padding-left: 10px;
+        border-left: 2px dashed #cbd5e1;
+        margin-left: 6px;
+      }
+
+      .sub-header { font-size: 12.5px; padding: 8px 10px; }
+      .leaf { font-size: 13px; padding: 8px 10px; }
+
+      .floating-toolbar {
+        bottom: 10px;
+        width: calc(100% - 16px);
+        justify-content: center;
+        padding: 6px 8px;
+        gap: 4px;
+      }
+      .btn { padding: 8px 10px; font-size: 12px; }
+      .divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TRANG CHỦ ==================== -->
+  <div id="homeView" class="home-container">
+    <div class="home-hero">
+      <h1>SƠ ĐỒ MINDMAP ÔN THI GIÁO DỤC CHÍNH TRỊ</h1>
+      <div class="author-badge">✍️ Tác giả: Lê Trung Tín</div>
+    </div>
+
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 Tìm kiếm theo số câu hoặc từ khóa (VD: Hồ Chí Minh, kinh tế, đại đoàn kết, pháp quyền...)" oninput="renderHome()" />
+      <div id="catPills" class="cat-pills"></div>
+    </div>
+
+    <div id="qGrid"></div>
+    <div class="site-footer">Biên soạn &amp; thiết kế: <strong>Lê Trung Tín</strong></div>
+  </div>
+
+  <!-- ==================== TRANG MINDMAP CHI TIẾT ==================== -->
+  <div id="detailView" class="detail-container hidden">
+    <div class="mindmap-wrapper">
+      <div class="mindmap-stage" id="stage">
+        <svg class="svg-lines" id="svgLines"></svg>
+        <div class="root-col">
+          <div class="root-node" id="rootNode">
+            <h2 id="rootTitle"></h2>
+          </div>
+        </div>
+        <div class="branches-col" id="branchesCol"></div>
+      </div>
+    </div>
+    <div class="site-footer" style="margin-top:16px;">Tác giả: <strong>Lê Trung Tín</strong></div>
+
+    <!-- Thanh công cụ ghim cố định -->
+    <div class="floating-toolbar">
+      <button class="btn" onclick="goHome()">← Trang chủ</button>
+      <div class="divider"></div>
+      <button class="btn" id="btnPrev" onclick="navigate(-1)">‹ Trước</button>
+      <button class="btn active" id="btnFull" onclick="setReviewMode(false)">Xem đầy đủ</button>
+      <button class="btn btn-review" id="btnReview" onclick="setReviewMode(true)">Ôn tập (Từ khóa)</button>
+      <button class="btn" id="btnNext" onclick="navigate(1)">Sau ›</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let activeCat = "all";
+    let currentId = null;
+    let isReview = false;
+
+    // Render category pills
+    function renderCategories() {
+      const box = document.getElementById("catPills");
+      box.innerHTML = CATEGORIES.map(c => `
+        <button class="cat-pill ${c.id === activeCat ? "active" : ""}" onclick="selectCat('${c.id}')">${c.name}</button>
+      `).join("");
+    }
+
+    function selectCat(catId) {
+      activeCat = catId;
+      renderCategories();
+      renderHome();
+    }
+
+    // Render Home grouped by Chương 1 -> Chương 9 (Only Question Number + Title)
+    function renderHome() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const container = document.getElementById("qGrid");
+
+      const filtered = QUESTIONS.filter(item => {
+        const matchCat = activeCat === "all" || item.cat === activeCat;
+        const matchText = !q ||
+          (`câu ${item.id}`).includes(q) ||
+          item.question.toLowerCase().includes(q) ||
+          item.catLabel.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center;padding:40px;color:#64748b;">Không tìm thấy câu hỏi phù hợp.</div>`;
+        return;
+      }
+
+      // Group by chapter in syllabus order
+      const groups = [];
+      const map = new Map();
+      filtered.forEach(item => {
+        if (!map.has(item.cat)) {
+          const g = { cat: item.cat, label: item.catLabel, items: [] };
+          map.set(item.cat, g);
+          groups.push(g);
+        }
+        map.get(item.cat).items.push(item);
+      });
+
+      container.innerHTML = groups.map((g, idx) => `
+        <div class="chapter-section" style="animation-delay: ${idx * 45}ms">
+          <div class="chapter-heading">${g.label}</div>
+          <div class="q-grid">
+            ${g.items.map(item => `
+              <div class="q-card" onclick="openQuestion(${item.id})">
+                <span class="q-num">Câu ${item.id}</span>
+                <div class="q-title">${item.question}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Open Mindmap Detail
+    function openQuestion(id, pushHash = true) {
+      const item = QUESTIONS.find(x => x.id === id);
+      if (!item) return;
+      currentId = id;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+
+      document.getElementById("rootTitle").textContent = `Câu ${item.id}: ${item.question}`;
+
+      // Build Branch 2 groups HTML
+      const groupsHtml = item.groups.map(g => {
+        const themeClass = g.theme === "green" ? "g-green" : "g-blue";
+        const itemsHtml = g.items.map(it => `
+          <div class="leaf" onclick="peekLeaf(this)">
+            <span class="pts">${it.pts}</span><strong>${it.kw}</strong><span class="detail-text">${it.detail}</span>
+          </div>
+        `).join("");
+        return `
+          <div class="sub-group ${themeClass}">
+            <div class="sub-header"><span>${g.title}</span><span>${g.score}</span></div>
+            <div class="sub-list">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Build Branch 3 Resolutions & Student HTML
+      const resHtml = item.lienHeResolutions.map(r => `
+        <div class="leaf" onclick="peekLeaf(this)">
+          <span class="tag-nq">${r.tag}</span><strong>${r.kw}</strong><span class="detail-text">${r.detail}</span>
+        </div>
+      `).join("");
+
+      const stuHtml = item.lienHeStudent.map(s => `
+        <div class="leaf" onclick="peekLeaf(this)">
+          <strong>${s.kw}</strong><span class="detail-text">${s.detail}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("branchesCol").innerHTML = `
+        <!-- 1. Đặt vấn đề -->
+        <div class="branch-row" data-color="#7c3aed">
+          <div class="main-node t-purple" onclick="toggleRow(this)">
+            <span>1. Đặt vấn đề</span>
+            <span class="pts-badge">0.25đ</span>
+          </div>
+          <div class="children-col">
+            <div class="leaf l-purple" onclick="peekLeaf(this)">
+              <strong>${item.intro.kw}</strong><span class="detail-text">${item.intro.detail}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Giải quyết vấn đề -->
+        <div class="branch-row" data-color="#2563eb">
+          <div class="main-node t-blue" onclick="toggleRow(this)">
+            <span>2. Giải quyết vấn đề</span>
+            <span class="pts-badge">${item.coreScore}</span>
+          </div>
+          <div class="children-col">${groupsHtml}</div>
+        </div>
+
+        <!-- 3. Liên hệ mở rộng -->
+        <div class="branch-row" data-color="#d97706">
+          <div class="main-node t-orange" onclick="toggleRow(this)">
+            <span>3. Liên hệ mở rộng</span>
+            <span class="pts-badge">${item.lienHeScore}</span>
+          </div>
+          <div class="children-col">
+            <div class="sub-group g-orange">
+              <div class="sub-header"><span>Bước 1: Gắn với Nghị quyết, Chỉ thị của Đảng</span><span>Vĩ mô</span></div>
+              <div class="sub-list">
+                <div class="leaf lead-in"><strong>Câu dẫn:</strong> ${item.lienHeStep1Lead}</div>
+                ${resHtml}
+              </div>
+            </div>
+            <div class="sub-group g-orange">
+              <div class="sub-header"><span>Bước 2: Trách nhiệm sinh viên ngành Dược</span><span>Bản thân</span></div>
+              <div class="sub-list">
+                <div class="leaf lead-in"><strong>Câu dẫn:</strong> ${item.lienHeStep2Lead}</div>
+                ${stuHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kết luận vấn đề -->
+        <div class="branch-row" data-color="#0d9488">
+          <div class="main-node t-teal" onclick="toggleRow(this)">
+            <span>4. Kết luận vấn đề</span>
+            <span class="pts-badge">0.25đ</span>
+          </div>
+          <div class="children-col">
+            <div class="leaf l-teal" onclick="peekLeaf(this)">
+              <strong>${item.conclusion.kw}</strong><span class="detail-text">${item.conclusion.detail}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Update Prev/Next buttons
+      document.getElementById("btnPrev").disabled = id <= 1;
+      document.getElementById("btnNext").disabled = id >= QUESTIONS.length;
+
+      // Apply current review mode state
+      setReviewMode(isReview);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (pushHash) {
+        history.pushState(null, "", `#cau-${id}`);
+      }
+      setTimeout(drawLines, 30);
+    }
+
+    function goHome(pushHash = true) {
+      currentId = null;
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      if (pushHash) {
+        history.pushState(null, "", "#");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function navigate(delta) {
+      if (!currentId) return;
+      const next = currentId + delta;
+      if (next >= 1 && next <= QUESTIONS.length) {
+        openQuestion(next);
+      }
+    }
+
+    function toggleRow(mainNode) {
+      mainNode.closest(".branch-row").classList.toggle("collapsed");
+      setTimeout(drawLines, 20);
+    }
+
+    function setReviewMode(on) {
+      isReview = on;
+      const stage = document.getElementById("stage");
+      const btnFull = document.getElementById("btnFull");
+      const btnReview = document.getElementById("btnReview");
+      if (on) {
+        stage.classList.add("review-mode");
+        btnFull.classList.remove("active");
+        btnReview.classList.add("active");
+      } else {
+        stage.classList.remove("review-mode");
+        btnReview.classList.remove("active");
+        btnFull.classList.add("active");
+        document.querySelectorAll(".leaf.peek").forEach(el => el.classList.remove("peek"));
+      }
+      setTimeout(drawLines, 20);
+    }
+
+    function peekLeaf(el) {
+      if (document.getElementById("stage").classList.contains("review-mode")) {
+        el.classList.toggle("peek");
+        setTimeout(drawLines, 20);
+      }
+    }
+
+    function drawLines() {
+      const svg = document.getElementById("svgLines");
+      if (!svg || document.getElementById("detailView").classList.contains("hidden")) return;
+      if (window.innerWidth <= 900) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const stageRect = document.getElementById("stage").getBoundingClientRect();
+      const rootRect = document.getElementById("rootNode").getBoundingClientRect();
+      const rx = rootRect.right - stageRect.left;
+      const ry = rootRect.top + rootRect.height / 2 - stageRect.top;
+
+      let paths = "";
+      document.querySelectorAll(".branch-row").forEach(row => {
+        const color = row.getAttribute("data-color");
+        const mainRect = row.querySelector(".main-node").getBoundingClientRect();
+        const mxLeft = mainRect.left - stageRect.left;
+        const my = mainRect.top + mainRect.height / 2 - stageRect.top;
+        const cx1 = (rx + mxLeft) / 2;
+        paths += `<path d="M ${rx} ${ry} C ${cx1} ${ry}, ${cx1} ${my}, ${mxLeft} ${my}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`;
+
+        if (!row.classList.contains("collapsed")) {
+          const mxRight = mainRect.right - stageRect.left;
+          row.querySelectorAll(".children-col > *").forEach(child => {
+            const cRect = child.getBoundingClientRect();
+            const cxLeft = cRect.left - stageRect.left;
+            const cy = cRect.top + cRect.height / 2 - stageRect.top;
+            const cx2 = (mxRight + cxLeft) / 2;
+            paths += `<path d="M ${mxRight} ${my} C ${cx2} ${my}, ${cx2} ${cy}, ${cxLeft} ${cy}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>`;
+          });
+        }
+      });
+
+      svg.innerHTML = paths;
+    }
+
+    function handleHash() {
+      const m = location.hash.match(/^#cau-(\d+)$/);
+      if (m) {
+        openQuestion(parseInt(m[1], 10), false);
+      } else {
+        goHome(false);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      renderCategories();
+      renderHome();
+      handleHash();
+    });
+    window.addEventListener("hashchange", handleHash);
+    window.addEventListener("resize", drawLines);
+  </script>
+</body>
+</html>
